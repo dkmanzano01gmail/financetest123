@@ -27,6 +27,7 @@ export type Database = {
           source: string | null
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           account_id: string
           balance_amount: number
@@ -85,6 +86,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           account_id: string
           calculated_balance: number
@@ -150,6 +152,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_manual_balance?: number | null
@@ -213,6 +216,7 @@ export type Database = {
           weekday: number | null
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           class_name?: string | null
           comments?: string | null
@@ -284,6 +288,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -312,6 +317,7 @@ export type Database = {
           simulation_enabled: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           credit_reference_value?: number
           default_payment_fee_percent?: number
@@ -340,6 +346,7 @@ export type Database = {
           workspace_id: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           category_id: string
           created_at?: string
@@ -399,6 +406,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category_id?: string | null
@@ -461,6 +469,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           balance_month: string
           starting_balance?: number
@@ -491,6 +500,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           notes?: string | null
           starting_balance?: number
@@ -530,6 +540,7 @@ export type Database = {
           type: Database["public"]["Enums"]["transaction_type"]
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
@@ -577,6 +588,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           fixed_monthly_fee?: number
           kiln_firing_profit_percent?: number
@@ -616,6 +628,7 @@ export type Database = {
           token_hash: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           bucket_id?: string
           created_at?: string
@@ -708,6 +721,7 @@ export type Database = {
           usage_date: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_charged?: number
           amount_paid?: number
@@ -844,6 +858,7 @@ export type Database = {
           original_transaction_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           allocated_amount: number
           created_at?: string
@@ -917,6 +932,7 @@ export type Database = {
           restored_transaction_id: string | null
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           account_id?: string | null
           credit_card_id: string
@@ -1006,6 +1022,7 @@ export type Database = {
           name: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           closing_day?: number
@@ -1054,6 +1071,7 @@ export type Database = {
           user_id: string
           workspace_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           credits_delta: number
@@ -1114,6 +1132,7 @@ export type Database = {
           price: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -1151,6 +1170,7 @@ export type Database = {
           total_variable_cost_brl: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_api_cost_brl?: number | null
           corrections?: number
@@ -1164,7 +1184,7 @@ export type Database = {
           lovable_credits_used?: number | null
           notes?: string | null
           other_variable_cost_brl?: number | null
-          total_variable_cost_brl?: number | null
+          total_variable_cost_brl?: never
           updated_at?: string
         }
         Update: {
@@ -1180,7 +1200,7 @@ export type Database = {
           lovable_credits_used?: number | null
           notes?: string | null
           other_variable_cost_brl?: number | null
-          total_variable_cost_brl?: number | null
+          total_variable_cost_brl?: never
           updated_at?: string
         }
         Relationships: [
@@ -1205,6 +1225,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           credits_included?: number
@@ -1278,6 +1299,7 @@ export type Database = {
           user_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_decided_at?: string | null
           admin_decided_by?: string | null
@@ -1377,6 +1399,7 @@ export type Database = {
           usage_reason: string | null
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           credits_used: number
@@ -1412,7 +1435,7 @@ export type Database = {
       }
       customizations: {
         Row: {
-          configuration_json: Json
+          configuration_json: NonNullable<Json>
           created_at: string
           created_by: string
           description: string | null
@@ -1430,8 +1453,9 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
-          configuration_json?: Json
+          configuration_json?: NonNullable<Json>
           created_at?: string
           created_by: string
           description?: string | null
@@ -1450,7 +1474,7 @@ export type Database = {
           workspace_id: string
         }
         Update: {
-          configuration_json?: Json
+          configuration_json?: NonNullable<Json>
           created_at?: string
           created_by?: string
           description?: string | null
@@ -1501,6 +1525,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           comment: string
           created_at?: string
@@ -1559,6 +1584,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           charge_amount?: number
           charge_customer?: boolean
@@ -1626,6 +1652,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           cone?: string | null
           created_at?: string
@@ -1700,6 +1727,7 @@ export type Database = {
           utilization: number
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           area_adjustment?: number
           biscuit_hours?: number
@@ -1791,6 +1819,7 @@ export type Database = {
           workspace_id: string | null
           workspace_type: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_operator?: string | null
           amount_value?: number | null
@@ -1900,6 +1929,7 @@ export type Database = {
           utilization: number
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           area_adjustment?: number
           biscuit_hours?: number
@@ -1984,15 +2014,16 @@ export type Database = {
         Row: {
           id: string
           imported_at: string
-          payload: Json
+          payload: NonNullable<Json>
           sheet_name: string
           source_key: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           imported_at?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           sheet_name: string
           source_key: string
           workspace_id: string
@@ -2000,7 +2031,7 @@ export type Database = {
         Update: {
           id?: string
           imported_at?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           sheet_name?: string
           source_key?: string
           workspace_id?: string
@@ -2026,6 +2057,7 @@ export type Database = {
           reference_month: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           category: string
@@ -2065,6 +2097,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           currency?: string
@@ -2142,6 +2175,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           biscuit_cost?: number
           clay_cost?: number
@@ -2237,6 +2271,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           biscuit_coeff?: number
           clay_kg_price?: number
@@ -2287,6 +2322,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -2336,6 +2372,7 @@ export type Database = {
           use_case: string | null
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           batch?: string | null
           color?: string | null
@@ -2432,6 +2469,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           actual_amount?: number
           area?: string | null
@@ -2490,18 +2528,19 @@ export type Database = {
           changed_by: string | null
           changed_by_email: string | null
           id: string
-          new_value: Json
-          old_value: Json
+          new_value: NonNullable<Json>
+          old_value: NonNullable<Json>
           setting_key: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           changed_at?: string
           changed_by?: string | null
           changed_by_email?: string | null
           id?: string
-          new_value: Json
-          old_value: Json
+          new_value: NonNullable<Json>
+          old_value: NonNullable<Json>
           setting_key: string
           workspace_id: string
         }
@@ -2510,8 +2549,8 @@ export type Database = {
           changed_by?: string | null
           changed_by_email?: string | null
           id?: string
-          new_value?: Json
-          old_value?: Json
+          new_value?: NonNullable<Json>
+          old_value?: NonNullable<Json>
           setting_key?: string
           workspace_id?: string
         }
@@ -2538,6 +2577,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           document?: string | null
@@ -2588,6 +2628,7 @@ export type Database = {
           width_cm: number
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           depth_cm?: number
@@ -2655,6 +2696,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           balance_amount?: number
           code: string
@@ -2738,6 +2780,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -2806,6 +2849,7 @@ export type Database = {
           old_coefficient: number
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           changed_at?: string
           changed_by?: string | null
@@ -2860,7 +2904,7 @@ export type Database = {
           kiln_internal_height_cm: number
           kiln_shelf_diameter_cm: number
           kiln_shelf_thickness_cm: number
-          kiln_support_inventory: Json
+          kiln_support_inventory: NonNullable<Json>
           kiln_supports_per_level: number
           kiln_wall_clearance_cm: number
           min_order_amount: number
@@ -2870,6 +2914,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           address?: string
           biscuit_coefficient?: number
@@ -2893,7 +2938,7 @@ export type Database = {
           kiln_internal_height_cm?: number
           kiln_shelf_diameter_cm?: number
           kiln_shelf_thickness_cm?: number
-          kiln_support_inventory?: Json
+          kiln_support_inventory?: NonNullable<Json>
           kiln_supports_per_level?: number
           kiln_wall_clearance_cm?: number
           min_order_amount?: number
@@ -2926,7 +2971,7 @@ export type Database = {
           kiln_internal_height_cm?: number
           kiln_shelf_diameter_cm?: number
           kiln_shelf_thickness_cm?: number
-          kiln_support_inventory?: Json
+          kiln_support_inventory?: NonNullable<Json>
           kiln_supports_per_level?: number
           kiln_wall_clearance_cm?: number
           min_order_amount?: number
@@ -2966,6 +3011,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           capacity_liters?: number
           closes_at?: string | null
@@ -3030,6 +3076,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -3095,6 +3142,7 @@ export type Database = {
           user_id: string | null
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           created_at?: string
@@ -3155,6 +3203,7 @@ export type Database = {
           student_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -3213,6 +3262,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           clay?: string | null
@@ -3283,6 +3333,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           class_name?: string | null
           created_at?: string
@@ -3346,6 +3397,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_period_end?: string
@@ -3393,6 +3445,7 @@ export type Database = {
           created_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           user_id: string
@@ -3451,6 +3504,7 @@ export type Database = {
           workspace_id: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           account_id?: string | null
           amount: number
@@ -3617,6 +3671,7 @@ export type Database = {
           user_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -3689,6 +3744,7 @@ export type Database = {
           variable_cost_per_person: number
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           attendees?: number
           biscuit_per_person?: number
@@ -3787,6 +3843,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           accepted_by?: string | null
@@ -3830,6 +3887,7 @@ export type Database = {
           user_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           role?: Database["public"]["Enums"]["workspace_role"]
@@ -3866,6 +3924,7 @@ export type Database = {
           type: Database["public"]["Enums"]["workspace_type"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           country?: string
           created_at?: string
@@ -3906,6 +3965,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -4156,7 +4216,7 @@ export type Database = {
         }[]
       }
       current_student_portal_access: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           accepted_at: string
           currency: string
@@ -4194,7 +4254,7 @@ export type Database = {
         }
       }
       get_admin_customization_history: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           admin_actor_email: string
           admin_actor_name: string
