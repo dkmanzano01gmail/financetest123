@@ -36,13 +36,13 @@ const components = [
 ] as const;
 type ComponentKey = (typeof components)[number][1];
 /** Student PDF only: hides freight by spreading it proportionally over non-freight components (in cents). */
-export const redistributeFreight = (source: Partial<Record<ComponentKey | "freight", number>>, chargedTotal?: number): Record<ComponentKey, number> => {
+export const redistributeFreight = (source: Partial<Record<ComponentKey | "freight", number>>): Record<ComponentKey, number> => {
   const cents = components.map(([, key]) => Math.round(Number(source[key] || 0) * 100));
   const freight = Math.round(Number(source.freight || 0) * 100);
   const base = cents.reduce((a, b) => a + b, 0);
   const shown = base > 0 ? cents.map((c) => c + Math.round(freight * (c / base))) : cents;
   if (base > 0) {
-    const target = chargedTotal == null ? base + freight : Math.round(Number(chargedTotal) * 100);
+    const target = base + freight; // original components + freight, in cents
     const diff = target - shown.reduce((a, b) => a + b, 0);
     let last = -1;
     shown.forEach((c, i) => { if (cents[i] !== 0) last = i; });
@@ -187,7 +187,11 @@ export async function createClassMaterialsPdf(statement: Statement, options: Opt
     ensure(150); // keep the compact three-row table on one page
     heading("Componentes cobrados");
     table(["Componente", "Subtotal", "Componente", "Subtotal"], [154, 103, 154, WIDTH - 411], [0, 1, 2].map((i) => {
-      const shown = redistributeFreight(statement, statement.charged);
+      // Same per-piece redistribution as the detail pages, so both views agree.
+      const perPiece = statement.pieces.map((piece) => redistributeFreight(piece));
+      const shown = statement.pieces.length
+        ? Object.fromEntries(components.map(([, key]) => [key, perPiece.reduce((a, r) => a + Math.round(r[key] * 100), 0) / 100])) as Record<ComponentKey, number>
+        : redistributeFreight(statement);
       const left = components[i];
       const right = components[i + 3];
       if (!left) return [];
@@ -225,7 +229,7 @@ export async function createClassMaterialsPdf(statement: Statement, options: Opt
     if (options.includeCostBreakdown !== false) {
       table(["Componente", "Base / unidade", "Valor / unidade", "Subtotal"], [170, 124, 110, WIDTH - 404],
         components.map(([label, key]) => {
-          const subtotal = redistributeFreight(piece, piece.charged)[key];
+          const subtotal = redistributeFreight(piece)[key];
           const q = Math.max(1, piece.quantity ?? 1);
           return [label, `${number(q)} peça(s)`, money(subtotal / q), money(subtotal)];
         }));

@@ -67,7 +67,7 @@ test("redistributeFreight with zero base omits freight without artificial values
   assert.deepEqual(redistributeFreight({ freight: 5 }), { clay: 0, glaze: 0, firing: 0, kilnMaintenance: 0, other: 0 });
 });
 
-test("redistributeFreight closes on the charged total in cents", () => {
-  const r = redistributeFreight({ clay: 6.254, glaze: 15.618, firing: 0, kilnMaintenance: 2.7666, other: 0, freight: 0 }, 24.63);
-  assert.equal(Math.round((r.clay + r.glaze + r.firing + r.kilnMaintenance + r.other) * 100), 2463);
+test("redistributeFreight sum equals original components plus freight in cents", () => {
+  const r = redistributeFreight({ clay: 6.25, glaze: 15.62, firing: 0, kilnMaintenance: 2.77, other: 0, freight: 3.33 });
+  assert.equal(Math.round((r.clay + r.glaze + r.firing + r.kilnMaintenance + r.other) * 100), 625 + 1562 + 277 + 333);
 });
