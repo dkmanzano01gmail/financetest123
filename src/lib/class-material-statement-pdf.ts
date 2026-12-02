@@ -32,8 +32,24 @@ export const hasStatementDimensions = (pieces: StatementPiece[]) =>
   pieces.some((piece) => [piece.length_cm, piece.depth_cm, piece.height_cm].some((value) => Number.isFinite(Number(value)) && Number(value) > 0));
 const components = [
   ["Argila", "clay"], ["Esmalte", "glaze"], ["Queimas", "firing"],
-  ["Manutenção do forno", "kilnMaintenance"], ["Outros custos", "other"], ["Frete", "freight"],
+  ["Manutenção do forno", "kilnMaintenance"], ["Outros custos", "other"],
 ] as const;
+type ComponentKey = (typeof components)[number][1];
+/** Student PDF only: hides freight by spreading it proportionally over non-freight components (in cents). */
+export const redistributeFreight = (source: Partial<Record<ComponentKey | "freight", number>>, chargedTotal?: number): Record<ComponentKey, number> => {
+  const cents = components.map(([, key]) => Math.round(Number(source[key] || 0) * 100));
+  const freight = Math.round(Number(source.freight || 0) * 100);
+  const base = cents.reduce((a, b) => a + b, 0);
+  const shown = base > 0 ? cents.map((c) => c + Math.round(freight * (c / base))) : cents;
+  if (base > 0) {
+    const target = chargedTotal == null ? base + freight : Math.round(Number(chargedTotal) * 100);
+    const diff = target - shown.reduce((a, b) => a + b, 0);
+    let last = -1;
+    shown.forEach((c, i) => { if (cents[i] !== 0) last = i; });
+    shown[last] = (shown[last] ?? 0) + diff;
+  }
+  return Object.fromEntries(components.map(([, key], i) => [key, (shown[i] ?? 0) / 100])) as Record<ComponentKey, number>;
+};
 const status = (piece: StatementPiece, includeResistance = true) => {
   const labels: Record<string, string> = { paid: "Pago", partial: "Parcial", pending: "Pendente", waived: "Isento" };
   return [labels[piece.payment_status ?? "pending"] ?? "Pendente", includeResistance && piece.resistance_only ? "Somente resistências" : ""].filter(Boolean).join(" · ");
@@ -168,12 +184,14 @@ export async function createClassMaterialsPdf(statement: Statement, options: Opt
       money(Number(piece.charged || 0)),
     ]));
   if (options.includeCostBreakdown !== false) {
+    ensure(150); // keep the compact three-row table on one page
     heading("Componentes cobrados");
     table(["Componente", "Subtotal", "Componente", "Subtotal"], [154, 103, 154, WIDTH - 411], [0, 1, 2].map((i) => {
+      const shown = redistributeFreight(statement, statement.charged);
       const left = components[i];
       const right = components[i + 3];
-      if (!left || !right) return [];
-      return [left[0], money(statement[left[1]]), right[0], money(statement[right[1]])];
+      if (!left) return [];
+      return [left[0], money(shown[left[1]]), right?.[0] ?? "", right ? money(shown[right[1]]) : ""];
     }));
   }
   text("Os valores correspondem às unidades selecionadas neste demonstrativo.", 9);
@@ -207,7 +225,7 @@ export async function createClassMaterialsPdf(statement: Statement, options: Opt
     if (options.includeCostBreakdown !== false) {
       table(["Componente", "Base / unidade", "Valor / unidade", "Subtotal"], [170, 124, 110, WIDTH - 404],
         components.map(([label, key]) => {
-          const subtotal = Number(piece[key] || 0);
+          const subtotal = redistributeFreight(piece, piece.charged)[key];
           const q = Math.max(1, piece.quantity ?? 1);
           return [label, `${number(q)} peça(s)`, money(subtotal / q), money(subtotal)];
         }));

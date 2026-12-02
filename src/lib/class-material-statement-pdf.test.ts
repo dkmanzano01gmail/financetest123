@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFile } from "node:fs/promises";
 import { PDFDocument } from "pdf-lib";
+import { redistributeFreight } from "./class-material-statement-pdf";
 import logo from "../assets/selo-sela-ceramica.png.asset.json";
 import { createClassMaterialsPdf, dimensionValue, hasStatementDimensions, pieceDimensions, type StatementPiece, type Statement } from "./class-material-statement-pdf";
 
@@ -54,4 +55,19 @@ test("PDF generation keeps input financial values and uses the actual outstandin
   assert.deepEqual(statement, before);
   const paid = await createClassMaterialsPdf({ ...statement, paid: 100, pending: 0 }, { assets, includeCostBreakdown: false });
   assert.equal(paid.pixPayload, null);
+});
+test("redistributeFreight spreads freight proportionally and closes cents", () => {
+  const r = redistributeFreight({ clay: 10, glaze: 20, firing: 0, kilnMaintenance: 0, other: 0, freight: 6 });
+  assert.deepEqual(r, { clay: 12, glaze: 24, firing: 0, kilnMaintenance: 0, other: 0 });
+  const odd = redistributeFreight({ clay: 1, glaze: 1, firing: 1, kilnMaintenance: 0, other: 0, freight: 0.1 });
+  assert.deepEqual(odd, { clay: 1.03, glaze: 1.03, firing: 1.04, kilnMaintenance: 0, other: 0 });
+});
+
+test("redistributeFreight with zero base omits freight without artificial values", () => {
+  assert.deepEqual(redistributeFreight({ freight: 5 }), { clay: 0, glaze: 0, firing: 0, kilnMaintenance: 0, other: 0 });
+});
+
+test("redistributeFreight closes on the charged total in cents", () => {
+  const r = redistributeFreight({ clay: 6.254, glaze: 15.618, firing: 0, kilnMaintenance: 2.7666, other: 0, freight: 0 }, 24.63);
+  assert.equal(Math.round((r.clay + r.glaze + r.firing + r.kilnMaintenance + r.other) * 100), 2463);
 });
